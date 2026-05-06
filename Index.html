@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, Bihu ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- PASSWORD SCREEN -->
+  <div id="password-screen">
+    <div class="password-box">
+      <div class="lock-icon">🔒</div>
+      <h2>This is just for you</h2>
+      <p>Enter the password, Bihu</p>
+      <div class="password-input-wrap">
+        <input type="password" id="password-input" placeholder="••••••••" maxlength="10" />
+        <button id="password-btn" onclick="checkPassword()">→</button>
+      </div>
+      <p id="password-error" class="password-error"></p>
+    </div>
+    <div class="password-hearts"></div>
+  </div>
+
+  <!-- MAIN SITE -->
+  <div id="main-site" class="hidden">
+
+    <!-- MUSIC TOGGLE -->
+    <div class="music-toggle" id="music-toggle" onclick="toggleMusic()" title="Toggle background music">
+      <span id="music-icon">🎵</span>
+    </div>
+    <audio id="bg-music" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- FLOATING HEARTS CONTAINER -->
+    <div id="floating-hearts"></div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero">
+      <div class="hero-bg" style="background-image: url('https://i.ibb.co/hxv5C9wd/tmpdamfdim8.jpg')"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">4 months & counting ✨</div>
+        <h1 class="hero-title">For You, Bihu <span class="heart-pulse">❤️</span></h1>
+        <p class="hero-sub">
+          I made this little corner of the internet just for you —<br />
+          because you deserve something more than a text that says "I miss you."
+        </p>
+        <a href="#story" class="enter-btn" onclick="smoothScroll(event, 'story')">
+          <span>Let's go in</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <div class="hero-scroll-hint">scroll</div>
+    </section>
+
+    <!-- ===== OUR STORY TIMELINE ===== -->
+    <section id="story">
+      <div class="section-header">
+        <span class="section-tag">Chapter One</span>
+        <h2>Our Story So Far</h2>
+        <p class="section-sub">Four months of random texts, stolen moments, and quiet smiles.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item left" data-scroll>
+          <div class="timeline-img-wrap">
+            <img src="https://i.ibb.co/h1TjfQ1H/tmpnabd209f.jpg" alt="How we met" loading="lazy" />
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">The Beginning</span>
+            <h3>How We Met</h3>
+            <p>Somewhere between coincidence and fate — I'm honestly still not sure which one to credit. But I'm glad it happened.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item right" data-scroll>
+          <div class="timeline-img-wrap">
+            <img src="https://i.ibb.co/TMCwxytS/tmp06fk9cg6.jpg" alt="First conversation" loading="lazy" />
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">The Spark</span>
+            <h3>First Conversation</h3>
+            <p>That first chat felt easy. Like we'd already talked before. I didn't want it to end, so I just... kept asking questions.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item left" data-scroll>
+          <div class="timeline-img-wrap">
+            <img src="https://i.ibb.co/qLVt2RJw/tmp0yxamd13.jpg" alt="First date" loading="lazy" />
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">The Leap</span>
+            <h3>First Date</h3>
+            <p>I was more nervous than I let on. You probably were too. But somehow it felt completely natural — like we'd already done this before.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item right" data-scroll>
+          <div class="timeline-img-wrap">
+            <img src="https://i.ibb.co/LBKd0Kt/tmplyu-jq-s.jpg" alt="Favourite memory" loading="lazy" />
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">My Favourite</span>
+            <h3>That One Memory</h3>
+            <p>You know the one. The moment I thought — yeah, this one's special. I replay it sometimes and it still makes me smile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LOVE LETTERS ===== -->
+    <section id="letters">
+      <div class="letters-bg"></div>
+      <div class="section-header">
+        <span class="section-tag">From Me</span>
+        <h2>Digital Love Letters</h2>
+        <p class="section-sub">Pick one. Read it when the moment feels right.</p>
+      </div>
+      <div class="letters-grid">
+        <button class="letter-btn" onclick="openLetter('sad')">
+          <span class="letter-icon">🌧️</span>
+          <span>Read when you're sad</span>
+        </button>
+        <button class="letter-btn" onclick="openLetter('miss')">
+          <span class="letter-icon">🌙</span>
+          <span>Read when you miss me</span>
+        </button>
+        <button class="letter-btn" onclick="openLetter('sleep')">
+          <span class="letter-icon">✨</span>
+          <span>Read when you can't sleep</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LETTER MODAL -->
+    <div id="letter-modal" class="modal-overlay" onclick="closeLetter(event)">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeLetter()">×</button>
+        <div class="modal-envelope">💌</div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-body"></p>
+        <div class="modal-signature">— Always yours ❤️</div>
+      </div>
+    </div>
+
+    <!-- ===== MUSIC + MEMORIES ===== -->
+    <section id="music">
+      <div class="section-header">
+        <span class="section-tag">Our Playlist</span>
+        <h2>Music & Memories</h2>
+        <p class="section-sub">Some songs carry feelings better than words do.</p>
+      </div>
+      <div class="music-grid">
+        <div class="music-card" data-scroll>
+          <div class="yt-wrap">
+            <iframe src="https://www.youtube.com/embed/450p7goxZqg" title="Perfect - Ed Sheeran" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="music-caption">
+            <span class="music-note">🎶</span>
+            <p>"This one plays in my head when I think of you."</p>
+          </div>
+        </div>
+        <div class="music-card" data-scroll>
+          <div class="yt-wrap">
+            <iframe src="https://www.youtube.com/embed/rtOvBOTyX00" title="A Thousand Years" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="music-caption">
+            <span class="music-note">🎶</span>
+            <p>"Slow, soft, and something about it reminds me of us."</p>
+          </div>
+        </div>
+        <div class="music-card" data-scroll>
+          <div class="yt-wrap">
+            <iframe src="https://www.youtube.com/embed/hVHN9NxdHOI" title="Tum Hi Ho" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="music-caption">
+            <span class="music-note">🎶</span>
+            <p>"When I'm in the mood to feel things. You know."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PHOTO GALLERY ===== -->
+    <section id="gallery">
+      <div class="section-header">
+        <span class="section-tag">Us, Captured</span>
+        <h2>Photo Gallery</h2>
+        <p class="section-sub">Tap a photo. There's a little note hiding inside.</p>
+      </div>
+      <div class="polaroid-grid">
+        <div class="polaroid" onclick="flipCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://i.ibb.co/jPknwk9K/tmp2-de-uig.jpg" alt="Memory 1" loading="lazy" />
+              <span class="polaroid-tap">tap ↩</span>
+            </div>
+            <div class="polaroid-back">
+              <p>"You were laughing at something I said and honestly that was peak life for me." 😄</p>
+            </div>
+          </div>
+        </div>
+        <div class="polaroid" onclick="flipCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://i.ibb.co/60kkSPxs/tmp9a0d7atc.jpg" alt="Memory 2" loading="lazy" />
+              <span class="polaroid-tap">tap ↩</span>
+            </div>
+            <div class="polaroid-back">
+              <p>"I didn't say it then, but this moment made me really happy." 🌸</p>
+            </div>
+          </div>
+        </div>
+        <div class="polaroid" onclick="flipCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://i.ibb.co/PzN7SdvQ/tmpjmb7rj9e.jpg" alt="Memory 3" loading="lazy" />
+              <span class="polaroid-tap">tap ↩</span>
+            </div>
+            <div class="polaroid-back">
+              <p>"This one's my favourite. You look the most like yourself here." ✨</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FLOATING HEARTS INTERACTIVE ===== -->
+    <section id="hearts-section">
+      <div class="section-header">
+        <span class="section-tag">A Little Magic</span>
+        <h2>Tap the Hearts</h2>
+        <p class="section-sub">Go on. Each one has a little something inside.</p>
+      </div>
+      <div class="hearts-playground" id="hearts-playground">
+        <div class="big-heart" onclick="spawnMessage(event)">❤️</div>
+        <div class="big-heart" onclick="spawnMessage(event)">🧡</div>
+        <div class="big-heart" onclick="spawnMessage(event)">💛</div>
+        <div class="big-heart" onclick="spawnMessage(event)">💜</div>
+        <div class="big-heart" onclick="spawnMessage(event)">💙</div>
+        <div class="big-heart" onclick="spawnMessage(event)">🩷</div>
+      </div>
+    </section>
+
+    <!-- ===== FUTURE PLANS ===== -->
+    <section id="plans">
+      <div class="section-header">
+        <span class="section-tag">Things To Do</span>
+        <h2>Future Plans ✈️</h2>
+        <p class="section-sub">No deadlines. Just things I'd love to do with you someday.</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-card" data-scroll>
+          <span class="plan-icon">🌅</span>
+          <h4>Watch a Sunrise Together</h4>
+          <p>Early alarm, bad hair, tea in hand. Perfect.</p>
+          <label class="plan-check"><input type="checkbox" /> Done?</label>
+        </div>
+        <div class="plan-card" data-scroll>
+          <span class="plan-icon">🚌</span>
+          <h4>Go on a Random Trip</h4>
+          <p>Pick a direction, figure it out as we go.</p>
+          <label class="plan-check"><input type="checkbox" /> Done?</label>
+        </div>
+        <div class="plan-card" data-scroll>
+          <span class="plan-icon">📵</span>
+          <h4>One Full Day, No Phones</h4>
+          <p>Just us, food, and no Instagram breaks.</p>
+          <label class="plan-check"><input type="checkbox" /> Done?</label>
+        </div>
+        <div class="plan-card" data-scroll>
+          <span class="plan-icon">🎯</span>
+          <h4>Try Something New Together</h4>
+          <p>A class, a sport, a random hobby — dealer's choice.</p>
+          <label class="plan-check"><input type="checkbox" /> Done?</label>
+        </div>
+        <div class="plan-card" data-scroll>
+          <span class="plan-icon">🍳</span>
+          <h4>Cook a Proper Meal Together</h4>
+          <p>It'll probably be chaotic. That's the point.</p>
+          <label class="plan-check"><input type="checkbox" /> Done?</label>
+        </div>
+        <div class="plan-card" data-scroll>
+          <span class="plan-icon">🌌</span>
+          <h4>Stargaze Somewhere Quiet</h4>
+          <p>Away from the city, under a real sky.</p>
+          <label class="plan-check"><input type="checkbox" /> Done?</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FUN + REAL SECTION ===== -->
+    <section id="real">
+      <div class="section-header">
+        <span class="section-tag">Keeping It Real</span>
+        <h2>The Honest List</h2>
+        <p class="section-sub">Both the sweet parts and the bits I'd never change.</p>
+      </div>
+      <div class="real-grid">
+        <div class="real-card love-card" data-scroll>
+          <div class="real-card-header">
+            <span>💕</span>
+            <h3>Things I love about you</h3>
+          </div>
+          <ul>
+            <li>The way you laugh — genuinely, fully, without holding back</li>
+            <li>That you care deeply but try not to show it too obviously</li>
+            <li>How you make ordinary moments feel like a good story</li>
+            <li>Your stubbornness (I say this with full affection)</li>
+            <li>The random things you notice that no one else does</li>
+            <li>The fact that you're reading this right now 🥹</li>
+          </ul>
+        </div>
+        <div class="real-card annoy-card" data-scroll>
+          <div class="real-card-header">
+            <span>😤</span>
+            <h3>Things that annoy me… but also don't</h3>
+          </div>
+          <ul>
+            <li>When you reply with "k" and think that's a full sentence</li>
+            <li>How you're always right but never say it quietly</li>
+            <li>When you make me explain a joke three times and then still don't laugh</li>
+            <li>Your ability to make any decision take 45 minutes</li>
+            <li>When you act unbothered but clearly aren't (I see you, Bihu)</li>
+            <li>That I somehow find all of the above endearing 😅</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer">
+      <div class="footer-hearts">
+        <span>❤️</span><span>🧡</span><span>💛</span><span>💚</span><span>💙</span><span>💜</span>
+      </div>
+      <h2 class="footer-title">Made just for you, Bihu.</h2>
+      <p class="footer-sub">Four months in and I still think you're really something special. <br/>Here's to many more ordinary days that feel extraordinary with you.</p>
+      <div class="footer-date">08.01.2026 ❤️</div>
+    </footer>
+
+  </div><!-- /main-site -->
+
+  <script src="script.js"></script>
+</body>
+</html>
